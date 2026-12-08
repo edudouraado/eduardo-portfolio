@@ -144,7 +144,6 @@ export default function GitHubActivity({ username, profileUrl }) {
       <div className="flex flex-col sm:flex-row gap-3">
         <StatCard value={stats.total} label="Contribuições (últimos 12 meses)" />
         <StatCard value={stats.repos} label="Repositórios públicos" />
-        <StatCard value={stats.followers} label="Seguidores" />
       </div>
 
       {/* Gráfico de contribuições */}

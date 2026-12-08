@@ -7,13 +7,19 @@ import {
   FiBriefcase, FiCode, FiBook, FiTool, FiHome, FiUser,
   FiExternalLink, FiAward,
 } from 'react-icons/fi';
-import { FaGithub, FaLinkedin, FaWhatsapp, FaInstagram } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaWhatsapp } from 'react-icons/fa';
 
 /* ─── DADOS DO PORTFÓLIO ─── */
 const DATA = {
   name: 'Eduardo Dourado',
   title: 'Desenvolvedor Júnior | Analista de Dados',
-  tagline: 'Transformo problemas complexos em aplicações web eficientes — unindo código limpo, arquitetura robusta e foco em experiência do usuário.',
+  tagline: 'Automatizo rotinas de estoque e fiscais com Python e SQL, e transformo dados em painéis no Power BI.',
+  availability: 'Busco vaga em Dados/BI ou Back-end Python · preferência por remoto',
+  highlights: [
+    { value: 'Desde 2025', label: 'em estoque, auditoria e fiscal na SB Farma' },
+    { value: '8.785', label: 'partidas analisadas no meu painel de Power BI' },
+    { value: 'Direito + ADS', label: 'leitura de regras de negócio e código' },
+  ],
   location: 'Fortaleza/CE, Brasil',
   openToWork: true,
   avatar: 'https://github.com/edudouraado.png',
@@ -21,21 +27,26 @@ const DATA = {
   linkedin: 'https://linkedin.com/in/eduardodouradosdo',
   github: 'https://github.com/edudouraado',
   whatsapp: 'https://wa.me/5561983439617',
-  instagram: 'https://instagram.com/edudouraado',
-  resume: '/curriculo.pdf',
+  // arquivos em /public — se renomear um PDF, atualize aqui
+  resumes: [
+    { label: 'Dados e BI', file: 'Eduardo Dourado – Analista de Dados e BI Júnior.pdf' },
+    { label: 'Python / Back-end', file: 'Eduardo Dourado – Desenvolvedor Python Júnior.pdf' },
+    { label: 'Full Stack', file: 'Eduardo Dourado – Desenvolvedor Júnior (Full Stack).pdf' },
+  ],
 
-  about: `Sou Eduardo, desenvolvedor Full Stack em transição de carreira com uma particularidade: antes de escrever código, eu aprendi a entender negócios.
+  about: `Sou desenvolvedor júnior e analista de dados. Na SB Farma, trabalho com gestão de estoque, auditoria e automação fiscal, usando Python e SQL para resolver problemas reais da operação.
 
-Graduado em Direito e cursando Análise e Desenvolvimento de Sistemas na UNIFOR, trago uma bagagem analítica sólida construída na prática de processos complexos, auditoria e automação de fluxos. Hoje, transformo desafios operacionais e dores de negócios em aplicações web eficientes, seguras e escaláveis: de APIs robustas em Python e Node.js a interfaces modernas em React, combino essa base analítica com código limpo para transformar processos manuais em soluções eficientes: dashboards que guiam decisões, APIs que eliminam retrabalho e automações que liberam tempo do time.
+Sou formado em Direito e estou concluindo Análise e Desenvolvimento de Sistemas na UNIFOR. Da primeira formação, trago atenção a detalhes e análise de regras e documentos.
 
-Meu diferencial é aliar código limpo a uma mentalidade voltada a resultados — garantindo que a tecnologia entregue valor real, seja qual for o domínio do problema. Não é só saber programar — é saber o que programar, porque eu já estive do outro lado da mesa.`,
+Busco uma vaga em desenvolvimento ou dados, de preferência remota.`,
 
   experience: [
     {
-      role: 'Analista Junior',
+      role: 'Analista Júnior de Gestão de Estoque e Mix Ideal',
       company: 'SB Farma',
-      period: ' Fev 2025 – Presente',
+      period: 'Mar 2025 – Presente',
       bullets: [
+        'Trajetória: Estagiário (Mar 2025) → Assistente de Prevenção de Perdas (Jun 2025) → Analista Júnior (Fev 2026).',
         'Desenvolvimento e implementação de rotinas automatizadas em Python para auditorias de estoque e mitigação de perdas.',
         'Concepção e estruturação de dashboards analíticos para monitoramento de giro de produtos e suporte a decisões estratégicas.',
         'Engenharia de scripts para processamento massivo e parsing de arquivos fiscais (XML), otimizando a rastreabilidade e integridade dos dados.',
@@ -46,7 +57,7 @@ Meu diferencial é aliar código limpo a uma mentalidade voltada a resultados �
       company: 'Fernandes e Parente Advogados Associados',
       period: 'Jan 2022 – Ago 2023',
       bullets: [
-        'Atuação em escritório nas áreas Previdenciária e Tributária, com abrangência nacional e atendimento em tribunais federais. Responsável pela elaboração e revisão de peças jurídicas, como petições, recursos e pareceres. Apoio no acompanhamento de processos administrativos e judiciais, com foco em legislação e jurisprudência atualizada, visando a defesa dos direitos dos clientes.',
+        'Elaboração de peças e acompanhamento de processos nas áreas Previdenciária e Tributária.',
       ],
     },
     {
@@ -54,55 +65,78 @@ Meu diferencial é aliar código limpo a uma mentalidade voltada a resultados �
       company: 'CAESB – Companhia de Saneamento Ambiental do Distrito Federal',
       period: 'Jan 2020 – Ago 2021',
       bullets: [
-        'Assistência a demandas externas e revisão de minutas de peças processuais. Gestão de documentos (digitalização, recebimento, distribuição e arquivamento) e lançamento de dados no sistema CAESB. Suporte à equipe jurídica em rotinas administrativas,  atendimento de ligações, e-mails e correspondências. Protocolo  de documentos em órgãos públicos, pesquisas jurisprudenciais  e acompanhamento de andamentos processuais, contribuindo  para a organização do setor.',
+        'Apoio à equipe jurídica com revisão de minutas, gestão de documentos e lançamento de dados em sistema.',
       ],
     },
   ],
 
   projects: [
     {
-      name: 'Auditoria de Estoque',
-      desc: 'API REST Serverless de alta performance para cruzamento automatizado de dados fiscais com inventário físico, reduzindo o tempo de auditoria em 70%.',
-      tech: ['Python', 'FastAPI', 'PostgreSQL'],
-      status: 'Live',
-      statusColor: 'bg-green-500',
-      github: 'https://github.com/edudouraado',
-      link: null,
-      type: 'API / Backend',
-      date: '2025',
+      name: 'BI Brasileirão',
+      type: 'Business Intelligence',
+      date: '2026',
+      featured: true,
+      image: '/projects/brasileirao.png',
+      desc: '8.785 partidas da Série A (2003–2024) em um painel interativo.',
+      points: [
+        ['Pergunta', 'Quanto o mando de campo pesa no desempenho de cada clube?'],
+        ['Solução', 'Modelo estrela, tratamento em Power Query e medidas DAX.'],
+        ['Achado', 'Em 2024, o Fortaleza teve 82,5% de aproveitamento em casa e 36,8% fora.'],
+      ],
+      tech: ['Power BI', 'DAX', 'Power Query', 'Python'],
+      link: '/demos/brasileirao.html',
+      linkLabel: 'Ver demo interativa',
+      github: 'https://github.com/edudouraado/BI_Brasileirao',
     },
     {
-      name: 'Conversão e Giro',
-      desc: 'Motor analítico baseado em SQL avançado (CTEs e subconsultas otimizadas) para cruzamento de dados de PDV e transferências, identificando gargalos e itens críticos.',
-      tech: ['SQL Avançado', 'PostgreSQL', 'Python'],
-      status: 'Complete',
-      statusColor: 'bg-blue-500',
-      github: 'https://github.com/edudouraado',
+      name: 'Auditoria de Estoque',
+      type: 'API / Back-end',
+      date: '2025',
+      points: [
+        ['Problema', 'Cruzar dados fiscais com o inventário físico.'],
+        ['Solução', 'API REST serverless que cruza notas fiscais e conferências físicas entre filiais.'],
+        ['Resultado', 'Conferência de 40 filiais reduzida de horas ou dias para poucos minutos.'],
+      ],
+      tech: ['Python', 'FastAPI', 'PostgreSQL'],
+      github: null, // colocar aqui o link do repositório quando for publicado
       link: null,
-      type: 'Análise de Dados',
-      date: '2026',
     },
     {
       name: 'Automação Fiscal (XML)',
-      desc: 'Pipeline de parsing massivo para extração e processamento de milhares de notas fiscais por hora, garantindo rastreabilidade de lotes e mitigação de perdas.',
-      tech: ['Python', 'Pandas', 'XML'],
-      status: 'Live',
-      statusColor: 'bg-green-500',
-      github: 'https://github.com/edudouraado',
-      link: null,
-      type: 'Automação / Data',
+      type: 'Automação / Dados',
       date: '2025',
+      points: [
+        ['Problema', 'Rastrear lotes em um grande volume de notas fiscais.'],
+        ['Solução', 'Pipeline que extrai e processa os XMLs das notas.'],
+        ['Resultado', 'Mais de 30 mil NF-e processadas em um único ciclo, com rastreio de lotes e validades.'],
+      ],
+      tech: ['Python', 'Pandas', 'XML'],
+      github: null,
+      link: null,
+    },
+    {
+      name: 'Conversão e Giro',
+      type: 'Análise de Dados',
+      date: '2026',
+      points: [
+        ['Problema', 'Achar gargalos entre transferências e vendas.'],
+        ['Solução', 'SQL com CTEs cruzando dados de PDV e transferências.'],
+        ['Resultado', 'Identificação de itens críticos.'],
+      ],
+      tech: ['SQL Avançado', 'PostgreSQL', 'Python'],
+      github: null,
+      link: null,
     },
     {
       name: 'Plataforma Openest',
-      desc: 'Aplicação web e mobile interativa com feed dinâmico, consumo de APIs e modularização de componentes via React, focada em performance e experiência de usuário.',
-      tech: ['React', 'Node.js', 'Axios'],
-      status: 'In Progress',
-      statusColor: 'bg-yellow-500',
-      github: 'https://github.com/edudouraado',
-      link: null,
-      type: 'Web Application',
+      type: 'Web',
       date: '2026',
+      status: 'Em andamento',
+      desc: 'Plataforma social feita em equipe de 4 pessoas. Fiquei responsável pela interface do chat em tempo real, pelo front-end e por parte do back-end.',
+      tech: ['React', 'Node.js', 'PostgreSQL'],
+      link: 'https://openest-web.vercel.app',
+      linkLabel: 'Ver demo',
+      github: 'https://github.com/perigoboy/openest-mobile',
     },
   ],
 
@@ -116,7 +150,7 @@ Meu diferencial é aliar código limpo a uma mentalidade voltada a resultados �
     {
       degree: 'Bacharelado em Direito',
       school: 'UniCEUB – Centro Universitário de Brasília',
-      period: '2018 – 2023',
+      period: '2018 – 2024',
       desc: 'Base analítica e pensamento crítico aplicados à resolução de problemas complexos.',
     },
   ],
@@ -129,9 +163,9 @@ Meu diferencial é aliar código limpo a uma mentalidade voltada a resultados �
   ],
 
   skills: {
-    'Back-end': ['Python', 'FastAPI', 'Node.js', 'PostgreSQL', 'SQL Avançado', 'REST APIs'],
+    'Dados & BI': ['SQL Avançado', 'PostgreSQL', 'Power BI', 'DAX', 'Power Query', 'Pandas', 'Numpy', 'ETL'],
+    'Back-end & Automação': ['Python', 'FastAPI', 'Node.js', 'REST APIs', 'XML Parsing'],
     'Front-end': ['React', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'Tailwind CSS'],
-    'Dados & Automação': ['Pandas', 'Numpy', 'XML Parsing', 'ETL', 'Análise de Dados'],
     'Ferramentas': ['Git', 'GitHub', 'Docker', 'Linux', 'VS Code', 'Postman'],
   },
 };
@@ -140,12 +174,17 @@ Meu diferencial é aliar código limpo a uma mentalidade voltada a resultados �
 const NAV_ITEMS = [
   { id: 'home', label: 'Home', icon: <FiHome /> },
   { id: 'about', label: 'Sobre', icon: <FiUser /> },
-  { id: 'experience', label: 'Experiência', icon: <FiBriefcase /> },
   { id: 'projects', label: 'Projetos', icon: <FiCode /> },
-  { id: 'education', label: 'Educação', icon: <FiBook /> },
+  { id: 'experience', label: 'Experiência', icon: <FiBriefcase /> },
   { id: 'skills', label: 'Skills', icon: <FiTool /> },
+  { id: 'education', label: 'Educação', icon: <FiBook /> },
   { id: 'github', label: 'GitHub', icon: <FiGithub /> },
 ];
+
+/* ─── BOTÕES ─── */
+const BTN_BASE = 'inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-mono font-semibold border transition-all duration-200';
+const BTN_PRIMARY = `${BTN_BASE} bg-[#00ffaa] border-[#00ffaa] !text-black hover:opacity-85`;
+const BTN_OUTLINE = `${BTN_BASE} border-[var(--color-primary)] text-[var(--color-text-primary)] hover:bg-[var(--color-hover-background)]`;
 
 /* ─── SECTION TITLE ─── */
 function SectionTitle({ children }) {
@@ -234,10 +273,10 @@ export default function App() {
 
           {/* ═══ HERO ═══ */}
           <section id="home" className="section-enter" ref={addRef}>
-            <div className="flex flex-col items-center text-center py-8 space-y-8">
+            <div className="flex flex-col items-center text-center py-2 space-y-6">
               {/* Avatar */}
               <div className="relative group">
-                <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-2 border-[var(--color-border)] shadow-[0_0_40px_rgba(0,255,170,0.15)]">
+                <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-[var(--color-border)] shadow-[0_0_40px_rgba(0,255,170,0.15)]">
                   <img
                     src={DATA.avatar}
                     alt={DATA.name}
@@ -247,7 +286,7 @@ export default function App() {
                 {DATA.openToWork && (
                   <div className="absolute -bottom-2 -right-2 bg-[var(--color-card-background)] rounded-full px-3 py-1.5 border border-[var(--color-border)] shadow-lg flex items-center gap-2">
                     <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                    <span className="text-xs font-medium font-mono text-[var(--color-text-secondary)]">Open to work</span>
+                    <span className="text-xs font-medium font-mono text-[var(--color-text-secondary)]">Disponível</span>
                   </div>
                 )}
               </div>
@@ -271,16 +310,31 @@ export default function App() {
                 <p className="max-w-2xl mx-auto text-sm sm:text-base font-mono text-[var(--color-text-secondary)] leading-relaxed">
                   {DATA.tagline}
                 </p>
+                <p className="text-xs sm:text-sm font-mono text-[var(--color-text-primary)]">{DATA.availability}</p>
+              </div>
+
+              {/* Ações principais */}
+              <div className="flex flex-wrap justify-center gap-3">
+                <button onClick={() => scrollTo('projects')} className={BTN_PRIMARY}><FiCode className="w-4 h-4" />Ver projetos</button>
+                <ResumeMenu />
               </div>
 
               {/* Links sociais */}
-              <div className="flex flex-wrap justify-center gap-6 sm:gap-10">
-                <SocialLink href={`mailto:${DATA.email}`} icon={<FiMail className="w-5 h-5" />} label="Email" />
-                <SocialLink href={DATA.linkedin} icon={<FaLinkedin className="w-5 h-5" />} label="LinkedIn" />
-                <SocialLink href={DATA.github} icon={<FaGithub className="w-5 h-5" />} label="GitHub" />
-                <SocialLink href={DATA.whatsapp} icon={<FaWhatsapp className="w-5 h-5" />} label="WhatsApp" />
-                <SocialLink href={DATA.instagram} icon={<FaInstagram className="w-5 h-5" />} label="Instagram" />
-                <SocialLink href={DATA.resume} icon={<FiFileText className="w-5 h-5" />} label="Currículo" download />
+              <div className="flex flex-wrap justify-center gap-6">
+                <SocialLink href={`mailto:${DATA.email}`} icon={<FiMail className="w-4 h-4" />} label="Email" />
+                <SocialLink href={DATA.linkedin} icon={<FaLinkedin className="w-4 h-4" />} label="LinkedIn" />
+                <SocialLink href={DATA.github} icon={<FaGithub className="w-4 h-4" />} label="GitHub" />
+                <SocialLink href={DATA.whatsapp} icon={<FaWhatsapp className="w-4 h-4" />} label="WhatsApp" />
+              </div>
+
+              {/* Destaques */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-3xl">
+                {DATA.highlights.map(item => (
+                  <div key={item.value} className="rounded-lg border border-[var(--color-border)] bg-[var(--color-card-background)] p-4">
+                    <p className="text-xl font-bold font-mono text-[var(--color-text-primary)]">{item.value}</p>
+                    <p className="text-xs font-mono text-[var(--color-text-secondary)] mt-1">{item.label}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </section>
@@ -291,6 +345,19 @@ export default function App() {
             <p className="text-[var(--color-text-secondary)] leading-relaxed text-sm font-mono whitespace-pre-line">
               {DATA.about}
             </p>
+          </section>
+
+          {/* ═══ PROJETOS ═══ */}
+          <section id="projects" className="section-enter" ref={addRef}>
+            <div className="flex items-center gap-3 mb-8">
+              <SectionTitle>Projetos</SectionTitle>
+              <span className="text-xl font-mono text-[var(--color-text-secondary)] -mt-3">({DATA.projects.length})</span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {DATA.projects.map(proj => (
+                <ProjectCard key={proj.name} proj={proj} />
+              ))}
+            </div>
           </section>
 
           {/* ═══ EXPERIÊNCIA ═══ */}
@@ -323,15 +390,28 @@ export default function App() {
             </div>
           </section>
 
-          {/* ═══ PROJETOS ═══ */}
-          <section id="projects" className="section-enter" ref={addRef}>
-            <div className="flex items-center gap-3 mb-8">
-              <SectionTitle>Projetos</SectionTitle>
-              <span className="text-xl font-mono text-[var(--color-text-secondary)] -mt-3">({DATA.projects.length})</span>
-            </div>
-            <div className="flex flex-col gap-8">
-              {DATA.projects.map((proj, i) => (
-                <ProjectCard key={i} proj={proj} />
+          {/* ═══ SKILLS ═══ */}
+          <section id="skills" className="section-enter" ref={addRef}>
+            <SectionTitle>Skills</SectionTitle>
+            <div className="space-y-6">
+              {Object.entries(DATA.skills).map(([category, items]) => (
+                <div key={category}>
+                  <h3 className="text-sm font-mono text-[var(--color-text-secondary)] mb-3 uppercase tracking-wider">{category}</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {items.map(skill => (
+                      <span
+                        key={skill}
+                        className="px-3 py-1.5 text-xs font-mono font-medium
+                          bg-[var(--color-hover-background)] text-[var(--color-text-primary)]
+                          border border-[var(--color-border)] rounded-md
+                          hover:border-[var(--color-primary)]/60 hover:shadow-[0_0_10px_rgba(0,255,170,0.1)]
+                          transition-all duration-200 cursor-default"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
           </section>
@@ -388,36 +468,22 @@ export default function App() {
             </div>
           </section>
 
-          {/* ═══ SKILLS ═══ */}
-          <section id="skills" className="section-enter" ref={addRef}>
-            <SectionTitle>Skills</SectionTitle>
-            <div className="space-y-6">
-              {Object.entries(DATA.skills).map(([category, items]) => (
-                <div key={category}>
-                  <h3 className="text-sm font-mono text-[var(--color-text-secondary)] mb-3 uppercase tracking-wider">{category}</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {items.map(skill => (
-                      <span
-                        key={skill}
-                        className="px-3 py-1.5 text-xs font-mono font-medium
-                          bg-[var(--color-hover-background)] text-[var(--color-text-primary)]
-                          border border-[var(--color-border)] rounded-md
-                          hover:border-[var(--color-primary)]/60 hover:shadow-[0_0_10px_rgba(0,255,170,0.1)]
-                          transition-all duration-200 cursor-default"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
           {/* ═══ GITHUB ACTIVITY ═══ */}
           <section id="github" className="section-enter" ref={addRef}>
             <SectionTitle>GitHub Activity</SectionTitle>
             <GitHubActivity username="edudouraado" profileUrl={DATA.github} />
+          </section>
+
+          {/* ═══ CONTATO ═══ */}
+          <section id="contact" className="section-enter" ref={addRef}>
+            <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card-background)] p-8 text-center space-y-5">
+              <h2 className="text-2xl font-bold font-mono text-[var(--color-text-primary)]">Vamos conversar?</h2>
+              <p className="text-sm font-mono text-[var(--color-text-secondary)]">{DATA.availability}</p>
+              <div className="flex flex-wrap justify-center gap-3">
+                <a href={`mailto:${DATA.email}`} className={BTN_PRIMARY}><FiMail className="w-4 h-4" />Enviar e-mail</a>
+                <a href={DATA.linkedin} target="_blank" rel="noopener noreferrer" className={BTN_OUTLINE}><FaLinkedin className="w-4 h-4" />LinkedIn</a>
+              </div>
+            </div>
           </section>
 
           {/* ═══ FOOTER ═══ */}
@@ -445,80 +511,88 @@ function SocialLink({ href, icon, label, download }) {
                  hover:text-[var(--color-text-secondary)] transition-colors group"
     >
       {icon}
-      <span className="text-lg">{label}</span>
+      <span className="text-sm">{label}</span>
     </a>
+  );
+}
+
+/* ─── MENU DE CURRÍCULOS ─── */
+function ResumeMenu() {
+  return (
+    <details className="relative">
+      <summary className={`${BTN_OUTLINE} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
+        <FiFileText className="w-4 h-4" />Baixar currículo ▾
+      </summary>
+      <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 z-20 w-56 rounded-lg border border-[var(--color-primary)] bg-black p-1 shadow-xl">
+        {DATA.resumes.map(r => (
+          <a
+            key={r.file}
+            href={encodeURI(`/${r.file}`)}
+            download={r.file}
+            onClick={e => e.currentTarget.closest('details').removeAttribute('open')}
+            className="block rounded-md px-3 py-2 text-left text-sm font-mono text-[var(--color-text-primary)] hover:bg-[var(--color-hover-background)]"
+          >
+            {r.label}
+          </a>
+        ))}
+      </div>
+    </details>
   );
 }
 
 /* ─── PROJECT CARD ─── */
 function ProjectCard({ proj }) {
   return (
-    <div className="group bg-[var(--color-card-background)] border border-[var(--color-border)]
-                    overflow-hidden hover:shadow-[0_8px_40px_rgba(0,255,170,0.06)]
-                    transition-all duration-500 hover:border-[var(--color-accent)]/50
-                    rounded-2xl flex flex-col min-h-[280px]">
-      {/* Header colorido */}
-      <div className="w-full h-2 bg-gradient-to-r from-[var(--color-primary)] via-[var(--color-accent)] to-transparent" />
+    <article className={`group bg-[var(--color-card-background)] border border-[var(--color-border)] overflow-hidden
+                         hover:border-[var(--color-primary)]/40 transition-all duration-300 rounded-2xl flex flex-col
+                         ${proj.featured ? 'md:col-span-2' : ''}`}>
+      <div className="w-full h-1 bg-gradient-to-r from-[var(--color-primary)] via-[var(--color-accent)] to-transparent" />
+
+      {proj.image && (
+        <a href={proj.link} target="_blank" rel="noopener noreferrer" className="block bg-white">
+          <img src={proj.image} alt={`Painel do projeto ${proj.name}`} width="1080" height="696" loading="lazy" className="w-full h-auto" />
+        </a>
+      )}
 
       <div className="p-6 flex flex-col flex-grow">
-        {/* Status + tipo + data */}
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider font-mono
-                          text-[var(--color-text-primary)] px-2 py-1
-                          bg-[var(--color-card-background)]/80 rounded-full border border-[var(--color-border)]">
-            <span className={`w-2 h-2 rounded-full ${proj.statusColor} animate-pulse`} />
-            {proj.status}
-          </div>
-          <div className="flex items-center gap-2 text-xs font-mono text-[var(--color-text-secondary)]">
-            <span>{proj.type}</span>
-            <span className="opacity-50">•</span>
-            <span>{proj.date}</span>
-          </div>
+        <div className="flex items-center justify-between gap-2 mb-3 text-xs font-mono text-[var(--color-text-secondary)]">
+          <span>{proj.type} • {proj.date}</span>
+          {proj.status && <span className="text-[10px] uppercase tracking-wider text-yellow-400">{proj.status}</span>}
         </div>
 
-        {/* Nome */}
-        <h3 className="text-2xl font-bold font-mono text-[var(--color-text-primary)]
-                       group-hover:text-[var(--color-accent)] transition-colors mb-3">
-          {proj.name}
-        </h3>
+        <h3 className="text-xl font-bold font-mono text-[var(--color-text-primary)] mb-3">{proj.name}</h3>
 
-        {/* Descrição */}
-        <p className="text-[var(--color-text-secondary)] text-sm font-mono leading-relaxed mb-4 flex-grow">
-          {proj.desc}
-        </p>
+        <div className="flex-grow mb-4 space-y-2 text-sm font-mono leading-relaxed text-[var(--color-text-secondary)]">
+          {proj.desc && <p>{proj.desc}</p>}
+          {proj.points?.map(([label, text]) => (
+            <p key={label}><span className="text-[var(--color-text-primary)] font-semibold">{label}:</span> {text}</p>
+          ))}
+        </div>
 
-        {/* Tags */}
-        <div className="flex flex-wrap gap-2 mb-5">
+        <div className="flex flex-wrap gap-2">
           {proj.tech.map(t => (
-            <span key={t} className="text-xs px-2.5 py-1 font-mono
-              bg-[var(--color-text-secondary)]/10 text-[var(--color-text-secondary)]
-              rounded-md border border-[var(--color-border)]">
+            <span key={t} className="text-xs px-2.5 py-1 font-mono bg-[var(--color-text-secondary)]/10
+              text-[var(--color-text-secondary)] rounded-md border border-[var(--color-border)]">
               {t}
             </span>
           ))}
         </div>
 
-        {/* Links */}
-        <div className="border-t border-[var(--color-border)] pt-4 flex gap-4">
-          {proj.link && (
-            <a href={proj.link} target="_blank" rel="noopener noreferrer"
-               className="flex items-center gap-1.5 text-sm font-mono font-medium
-                          text-[var(--color-accent)] hover:text-[var(--color-text-primary)] transition-colors group/link">
-              <FiExternalLink className="w-4 h-4" />
-              <span>Website</span>
-              <span className="opacity-0 -translate-x-2 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-200">→</span>
-            </a>
-          )}
-          {proj.github && (
-            <a href={proj.github} target="_blank" rel="noopener noreferrer"
-               className="flex items-center gap-1.5 text-sm font-mono font-medium
-                          text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] transition-colors">
-              <FaGithub className="w-4 h-4" />
-              <span>GitHub</span>
-            </a>
-          )}
-        </div>
+        {(proj.link || proj.github) && (
+          <div className="mt-5 flex flex-wrap gap-3">
+            {proj.link && (
+              <a href={proj.link} target="_blank" rel="noopener noreferrer" className={BTN_PRIMARY}>
+                <FiExternalLink className="w-4 h-4" />{proj.linkLabel || 'Website'}
+              </a>
+            )}
+            {proj.github && (
+              <a href={proj.github} target="_blank" rel="noopener noreferrer" className={BTN_OUTLINE}>
+                <FaGithub className="w-4 h-4" />Código
+              </a>
+            )}
+          </div>
+        )}
       </div>
-    </div>
+    </article>
   );
 }
