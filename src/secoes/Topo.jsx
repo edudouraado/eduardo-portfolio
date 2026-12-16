@@ -43,9 +43,9 @@ export function Topo() {
             <span className="linha-sobe"><span style={{ animationDelay: '.24s' }} className="text-destaque">Depois, automatizo.</span></span>
           </h1>
           <p className="corpo text-xl">
-            Oi, eu sou o <strong className="text-texto">Eduardo Dourado</strong>, analista júnior de estoque e desenvolvedor em
-            Fortaleza. Trabalho na SB Farma, uma rede com mais de 40 farmácias, e escrevo o Python e o SQL que tiram o trabalho
-            repetitivo do caminho.
+            Oi, eu sou o <strong className="text-texto">Eduardo Dourado</strong>, Analista Júnior de Gestão de Estoque e
+            Desenvolvedor em Fortaleza. Trabalho na SB Farma, uma rede com mais de 40 farmácias, e escrevo o Python e o SQL que
+            tiram o trabalho repetitivo do caminho.
           </p>
           <div className="flex flex-wrap gap-3.5">
             <a href="#destaques" className="botao botao-cheio">Ver projetos</a>
