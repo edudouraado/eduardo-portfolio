@@ -154,6 +154,26 @@
   .simbolo-animado path:nth-child(2) { animation-delay: 0.55s; }
   .simbolo-animado path:nth-child(3) { animation-delay: 0.8s; animation-duration: 0.9s; }
 
+  /* Curva do D atrás da foto e entrada da foto */
+  .curva-d {
+    animation: curva 1s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    transform-origin: left center;
+  }
+
+  .foto-entra {
+    animation: foto 1s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  /* A linha do tempo se preenche com a rolagem, onde o navegador permite */
+  @supports (animation-timeline: view()) {
+    .linha-tempo {
+      transform-origin: top;
+      animation: preenche linear both;
+      animation-timeline: view();
+      animation-range: entry 60% exit 10%;
+    }
+  }
+
   .painel-abre {
     animation: abre 0.22s ease-out both;
     transform-origin: top right;
@@ -162,6 +182,9 @@
 
 @keyframes sobe { from { transform: translateY(105%); } }
 @keyframes traco { from { stroke-dashoffset: 1; } }
+@keyframes curva { from { transform: scaleX(0); } }
+@keyframes foto { from { transform: translateY(12%); opacity: 0; } }
+@keyframes preenche { from { transform: scaleY(0); } }
 @keyframes abre { from { transform: scale(0.92); opacity: 0; } }
 
 :root.letra-legivel body,

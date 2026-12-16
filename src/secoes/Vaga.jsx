@@ -8,7 +8,7 @@ export function Vaga() {
   const vaga = VAGAS.find((v) => v.id === id)
 
   return (
-    <section className="bg-painel">
+    <section id="destaques" className="bg-painel">
       <div className="conteudo flex flex-col gap-8 py-16 lg:py-[4.5rem]">
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
           <h2 className="titulo text-[clamp(2rem,3.8vw,2.9rem)] leading-tight">Qual vaga você quer preencher?</h2>

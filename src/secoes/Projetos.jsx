@@ -1,6 +1,8 @@
+import { useRef } from 'react'
 import { FiCheck } from 'react-icons/fi'
 import { Animado, Porcentagem, Sequencia } from '../componentes/Animado'
-import { PapelOuApp } from '../componentes/PapelOuApp'
+import { DemoRotanota } from '../componentes/DemoRotanota'
+import { MapaLojas } from '../componentes/MapaLojas'
 import { ROTANOTA } from '../dados'
 
 export function Projetos() {
@@ -14,9 +16,16 @@ export function Projetos() {
 }
 
 function DestaqueRotanota() {
+  const mapa = useRef(null)
+
   return (
-    <section id="projetos" className="sobre-rota overflow-hidden bg-rota text-white">
-      <div className="conteudo grid items-center gap-x-[4.5rem] gap-y-14 py-20 lg:grid-cols-[minmax(0,1fr)_21.25rem] lg:py-24">
+    <section
+      id="projetos"
+      className="sobre-rota relative overflow-hidden bg-rota text-white"
+      style={{ '--destaque': '#8FA9E0', '--apoio': '#F6C518' }}
+    >
+      <MapaLojas ref={mapa} className="absolute inset-0 size-full" />
+      <div className="conteudo relative grid items-center gap-x-[4.5rem] gap-y-14 py-20 lg:grid-cols-[minmax(0,1fr)_20.6rem] lg:py-24">
         <Animado tipo="esquerda" className="flex flex-col items-start gap-6">
           <h2 className="titulo text-[clamp(3.5rem,8vw,6.75rem)] font-extrabold leading-[0.95]">Rotanota</h2>
           <p className="max-w-[32ch] text-2xl leading-snug">O romaneio de papel virou um toque no celular do motorista.</p>
@@ -28,11 +37,12 @@ function DestaqueRotanota() {
           <Tecnologias className="!text-rota-texto">Python, FastAPI, SQLite ou PostgreSQL, PWA, Docker, pytest</Tecnologias>
           <div className="flex flex-wrap gap-3.5">
             <a href="/rotanota/" className="botao botao-rota">Ver o projeto</a>
-            <a href={ROTANOTA.codigo} className="botao botao-rota-linha">Código no GitHub</a>
+            <a href={ROTANOTA.codigo} className="botao botao-rota-linha bg-rota">Código no GitHub</a>
           </div>
         </Animado>
-        <Animado tipo="direita" className="mx-auto w-full max-w-[21.25rem]">
-          <PapelOuApp />
+        <Animado tipo="direita" className="flex flex-col items-center gap-4">
+          <DemoRotanota aoDisparar={(quantidade) => mapa.current.disparar(quantidade)} />
+          <p className="max-w-[32ch] text-center text-rota-texto">Pode usar: marque uma nota e faça a entrega.</p>
         </Animado>
       </div>
     </section>
