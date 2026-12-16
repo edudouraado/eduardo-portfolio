@@ -1,33 +1,40 @@
 <!doctype html>
-<html lang="pt-BR" class="scroll-smooth dark">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eduardo Dourado | Dados e Back-end Python</title>
+    <meta name="description" content="Portfólio de Eduardo Dourado: automações em Python, SQL e painéis que saíram da operação real de uma rede de farmácias." />
+    <link rel="canonical" href="https://eduardo-portfolio-alpha.vercel.app/" />
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2300ffaa%22/><text x=%2250%22 y=%2255%22 font-size=%2250%22 font-family=%22Arial, sans-serif%22 font-weight=%22bold%22 fill=%22black%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22>ED</text></svg>" />
-
-    <!-- Google Fonts: Roboto Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-    <title>Eduardo Dourado | Desenvolvedor Júnior</title>
-    <meta name="description" content="Portfólio de Eduardo Dourado — Desenvolvedor Júnior e Analista de Dados. Python, React, SQL, FastAPI." />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#161616" />
 
     <!-- Prévia do link no WhatsApp, LinkedIn etc. -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:url" content="https://eduardo-portfolio-alpha.vercel.app/" />
-    <meta property="og:title" content="Eduardo Dourado | Desenvolvedor Júnior e Analista de Dados" />
-    <meta property="og:description" content="Python, SQL, Power BI, FastAPI e React. Conheça meus projetos." />
+    <meta property="og:title" content="Eduardo Dourado | Dados e Back-end Python" />
+    <meta property="og:description" content="Conheço a operação por dentro. Depois, automatizo." />
     <meta property="og:image" content="https://eduardo-portfolio-alpha.vercel.app/og.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Aplica o tema salvo antes de desenhar a página, para a tela não piscar -->
+    <script>
+      try {
+        var p = JSON.parse(localStorage.getItem('portfolio-preferencias')) || {}
+        if (p.tema === 'claro') document.documentElement.classList.add('claro')
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p>Este site precisa de JavaScript. Fale comigo: edusalesoliveira@hotmail.com, linkedin.com/in/eduardodouradosdo ou github.com/edudouraado.</p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -1,41 +1,27 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: 'class',
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './rotanota/index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
+      // As cores vêm de variáveis CSS (src/index.css), para trocar de tema sem recarregar
       colors: {
-        primary: '#00ffaa',
-        accent: '#00ffc8',
-        secondary: '#a0a0a0',
-        card: 'rgba(0,0,0,0.8)',
+        fundo: 'var(--fundo)',
+        painel: 'var(--painel)',
+        texto: 'var(--texto)',
+        suave: 'var(--suave)',
+        destaque: 'var(--destaque)',
+        'sobre-destaque': 'var(--sobre-destaque)',
+        linha: 'var(--linha)',
+        apoio: 'var(--apoio)',
+        // Identidade do Rotanota, igual nos dois temas
+        rota: { DEFAULT: 'var(--rota)', claro: '#233660', linha: 'var(--rota-linha)', texto: '#C9D3E8', amarelo: '#F6C518', tinta: '#13213C' },
       },
       fontFamily: {
-        mono: ['"Roboto Mono"', 'monospace'],
+        titulo: ['"Bricolage Grotesque Variable"', 'system-ui', 'sans-serif'],
+        corpo: ['"Figtree Variable"', 'system-ui', 'sans-serif'],
+        mao: ['Caveat', 'cursive'],
       },
-      animation: {
-        'fade-in': 'fadeIn 0.6s ease-out forwards',
-        'slide-up': 'slideUp 0.6s ease-out forwards',
-        'pulse-slow': 'pulse 3s ease-in-out infinite',
-        'blink': 'blink 1s step-end infinite',
-      },
-      keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(20px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        blink: {
-          '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0' },
-        },
-      },
+      maxWidth: { pagina: '73.75rem' },
     },
   },
   plugins: [],

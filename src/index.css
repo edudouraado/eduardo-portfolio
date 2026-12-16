@@ -2,77 +2,183 @@
 @tailwind components;
 @tailwind utilities;
 
-
 :root {
-  --color-background: #000000;
-  --color-primary: #00ffaa;
-  --color-secondary: #a0a0a0;
-  --color-accent: #00ffc8;
-  --color-border: rgba(0, 255, 170, 0.2);
-  --color-border-sub: rgba(0, 255, 170, 0.2);
-  --color-background-sub: rgba(0, 0, 0, 0.8);
-  --color-card-background: rgba(0, 0, 0, 0.8);
-  --color-hover-background: rgba(0, 255, 200, 0.1);
-  --color-text-primary: #00ffaa;
-  --color-text-secondary: #a0a0a0;
-  --color-danger: #EF4444;
-  --color-danger-hover: #DC2626;
-  --font-heading: 'Roboto Mono', monospace;
-  --font-body: 'Roboto Mono', monospace;
+  --fundo: #161616;
+  --painel: #232324;
+  --texto: #fafafa;
+  --suave: #c4c6c9;
+  --destaque: #62b6ff;
+  --sobre-destaque: #0c1a2b;
+  --linha: #47494c;
+  --apoio: #ffffff;
+  --rota: #13213c;
+  --rota-linha: #5b6e93;
+  color-scheme: dark;
 }
 
-* {
-  box-sizing: border-box;
+:root.claro {
+  --fundo: #ffffff;
+  --painel: #e8f1fa;
+  --texto: #161616;
+  --suave: #494d52;
+  --destaque: #0b5cad;
+  --sobre-destaque: #ffffff;
+  --linha: #bdcedf;
+  --apoio: #494d52;
+  color-scheme: light;
 }
 
-html {
-  scroll-behavior: smooth;
+:root.contraste {
+  --fundo: #000000;
+  --painel: #000000;
+  --texto: #ffffff;
+  --suave: #ffffff;
+  --destaque: #ffe500;
+  --sobre-destaque: #000000;
+  --linha: #ffffff;
+  --apoio: #ffe500;
+  --rota: #000000;
+  --rota-linha: #ffffff;
 }
 
-body {
-  margin: 0;
-  padding: 0;
-  background-color: var(--color-background);
-  color: var(--color-text-primary);
-  font-family: var(--font-body);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  cursor: none;
+:root.claro.contraste {
+  --fundo: #ffffff;
+  --painel: #ffffff;
+  --texto: #000000;
+  --suave: #000000;
+  --destaque: #00337a;
+  --sobre-destaque: #ffffff;
+  --linha: #000000;
+  --apoio: #000000;
 }
 
-/* Scrollbar personalizada */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #000;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-primary);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-accent);
+/* O layout usa rem, então mudar a base aumenta texto, botões e espaços juntos */
+:root.letra-1 { font-size: 112.5%; }
+:root.letra-2 { font-size: 125%; }
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-fundo font-corpo text-texto antialiased;
+    transition: background-color 0.45s, color 0.45s;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--apoio);
+    outline-offset: 3px;
+  }
+
+  .sobre-rota :focus-visible {
+    outline-color: #f6c518;
+  }
+
+  ::selection {
+    background: var(--destaque);
+    color: var(--sobre-destaque);
+  }
 }
 
-/* Seleção de texto */
-::selection {
-  background: rgba(0, 255, 170, 0.3);
-  color: #fff;
+@layer components {
+  .conteudo {
+    @apply mx-auto w-full max-w-pagina px-5 sm:px-8 lg:px-12;
+  }
+
+  .titulo {
+    @apply text-balance font-titulo font-bold;
+    font-stretch: 85%;
+    letter-spacing: -0.005em;
+  }
+
+  .titulo-secao {
+    @apply titulo font-extrabold leading-[1.02];
+    font-size: clamp(2.5rem, 5.4vw, 4.25rem);
+  }
+
+  .corpo {
+    @apply max-w-[60ch] text-lg leading-relaxed text-suave;
+  }
+
+  .botao {
+    @apply inline-flex min-h-[3.125rem] items-center justify-center rounded-lg px-6 text-[1.0625rem] font-bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .botao:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 0 -2px var(--linha);
+  }
+
+  .botao:active {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .botao-cheio { @apply bg-destaque text-sobre-destaque; }
+  .botao-linha { @apply border-2 border-linha text-texto; }
+  .botao-rota { @apply bg-rota-amarelo text-rota-tinta; }
+  .botao-rota-linha { @apply border-2 border-rota-linha text-white; }
+
+  .link {
+    @apply text-destaque underline underline-offset-2 hover:text-texto;
+  }
+
+  .aparelho {
+    @apply overflow-hidden rounded-[2.1rem] border-8 border-[#060D1C] bg-[#F2F4F8] text-rota-tinta;
+  }
+
+  /* Linhas do título que sobem uma a uma */
+  .linha-sobe {
+    @apply block overflow-hidden;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+
+  .linha-sobe > span {
+    display: block;
+    animation: sobe 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  /* Símbolo ED: cada traço se desenha */
+  .simbolo-animado path {
+    stroke-dasharray: 1;
+    animation: traco 0.7s 0.3s cubic-bezier(0.5, 0, 0.2, 1) both;
+  }
+
+  .simbolo-animado path:nth-child(2) { animation-delay: 0.55s; }
+  .simbolo-animado path:nth-child(3) { animation-delay: 0.8s; animation-duration: 0.9s; }
+
+  .painel-abre {
+    animation: abre 0.22s ease-out both;
+    transform-origin: top right;
+  }
 }
 
-/* Seção de âncora com offset para a navbar */
-section[id] {
-  scroll-margin-top: 80px;
+@keyframes sobe { from { transform: translateY(105%); } }
+@keyframes traco { from { stroke-dashoffset: 1; } }
+@keyframes abre { from { transform: scale(0.92); opacity: 0; } }
+
+:root.letra-legivel body,
+:root.letra-legivel .titulo,
+:root.letra-legivel .titulo-secao,
+:root.letra-legivel .font-titulo {
+  font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font-stretch: 100%;
+  letter-spacing: 0.01em;
 }
 
-/* Animação de entrada das seções */
-.section-enter {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-.section-enter.visible {
-  opacity: 1;
-  transform: translateY(0);
+/* Ligado pela pessoa no painel ou pela preferência do aparelho */
+:root.sem-movimento { scroll-behavior: auto; }
+
+:root.sem-movimento *,
+:root.sem-movimento *::before,
+:root.sem-movimento *::after {
+  animation: none !important;
+  transition: none !important;
 }
