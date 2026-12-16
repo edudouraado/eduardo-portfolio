@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rotanota | Eduardo Dourado</title>
+    <meta name="description" content="Rotanota: coleta e entrega de notas fiscais entre lojas pelo celular do motorista, sem papel. Python, FastAPI e PWA." />
+    <link rel="canonical" href="https://eduardo-portfolio-alpha.vercel.app/rotanota/" />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#161616" />
+
+    <!-- Prévia do link no WhatsApp, LinkedIn etc. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://eduardo-portfolio-alpha.vercel.app/rotanota/" />
+    <meta property="og:title" content="Rotanota | Eduardo Dourado" />
+    <meta property="og:description" content="Coleta e entrega de notas fiscais entre lojas, sem papel." />
+    <meta property="og:image" content="https://eduardo-portfolio-alpha.vercel.app/projects/rotanota/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Aplica o tema salvo antes de desenhar a página, para a tela não piscar -->
+    <script>
+      try {
+        var p = JSON.parse(localStorage.getItem('portfolio-preferencias')) || {}
+        if (p.tema === 'claro') document.documentElement.classList.add('claro')
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p>Este site precisa de JavaScript. Fale comigo: edusalesoliveira@hotmail.com, linkedin.com/in/eduardodouradosdo ou github.com/edudouraado.</p>
+    </noscript>
+    <script type="module" src="/src/rotanota.jsx"></script>
+  </body>
+</html>
