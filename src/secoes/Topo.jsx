@@ -1,6 +1,7 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { FaGithub, FaLinkedin, FaWhatsapp } from 'react-icons/fa'
 import { FiMail } from 'react-icons/fi'
+import { MapaLojas } from '../componentes/MapaLojas'
 import { MenuCurriculos } from '../componentes/MenuCurriculos'
 import { CONTATO } from '../dados'
 import { semMovimento } from '../lib/preferencias'
@@ -15,6 +16,13 @@ const REDES = [
 export function Topo() {
   const foto = useRef(null)
   const curva = useRef(null)
+  const mapa = useRef(null)
+
+  // Uma leva de entregas sai de trás da foto assim que ela termina de entrar
+  useEffect(() => {
+    const espera = setTimeout(() => mapa.current?.disparar(18), 1100)
+    return () => clearTimeout(espera)
+  }, [])
 
   // Profundidade: a foto e a curva se movem em sentidos opostos, seguindo o mouse
   const mover = (evento) => {
@@ -25,8 +33,9 @@ export function Topo() {
   }
 
   return (
-    <section id="topo" onPointerMove={mover} className="overflow-hidden">
-      <div className="conteudo grid items-end gap-x-10 lg:min-h-[min(46rem,calc(100svh-4.2rem))] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+    <section id="topo" onPointerMove={mover} className="relative overflow-hidden">
+      <MapaLojas ref={mapa} className="absolute inset-0 size-full" />
+      <div className="conteudo relative grid items-end gap-x-10 lg:min-h-[min(46rem,calc(100svh-4.2rem))] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <div className="flex flex-col items-start gap-6 self-center pb-12 pt-12 lg:py-14">
           <h1 className="titulo text-[clamp(2.4rem,5.3vw,4.5rem)] font-extrabold leading-[0.98]">
             <span className="linha-sobe"><span>Conheço a operação</span></span>{' '}
@@ -46,7 +55,7 @@ export function Topo() {
           <ul className="flex gap-2.5">
             {REDES.map(({ nome, href, Icone }) => (
               <li key={nome}>
-                <a href={href} aria-label={nome} title={nome} className="grid size-12 place-items-center rounded-lg border-2 border-linha transition-colors hover:border-destaque hover:text-destaque">
+                <a href={href} aria-label={nome} title={nome} className="grid size-12 place-items-center rounded-lg border-2 border-linha bg-fundo transition-colors hover:border-destaque hover:text-destaque">
                   <Icone className="size-5" aria-hidden="true" />
                 </a>
               </li>
