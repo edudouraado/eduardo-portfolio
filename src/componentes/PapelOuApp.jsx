@@ -30,7 +30,7 @@ export function PapelOuApp() {
         </div>
         <div aria-hidden="true" className="absolute inset-y-0 -ml-0.5 w-1 bg-rota-amarelo" style={{ left: `${papel}%` }} />
       </div>
-      <label className="flex flex-col gap-2 text-[1.0625rem] font-semibold text-white">
+      <label className="flex flex-col gap-2 text-[1.0625rem] font-semibold">
         Arraste para trocar o papel pelo app
         <input
           type="range"
@@ -39,7 +39,7 @@ export function PapelOuApp() {
           value={papel}
           onChange={(evento) => setPapel(Number(evento.target.value))}
           aria-valuetext={`${papel}% papel, ${100 - papel}% app`}
-          className="h-11 w-full cursor-ew-resize accent-rota-amarelo"
+          className="h-11 w-full cursor-ew-resize accent-destaque"
         />
       </label>
     </div>

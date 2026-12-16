@@ -8,9 +8,10 @@ Site com meus projetos em Python, dados e automação.
 
 ## O que tem aqui
 
-- **Rotanota jogável:** uma versão em miniatura do app, para marcar, coletar e entregar notas fictícias logo no topo.
+- **Rotanota jogável:** uma versão em miniatura do app, para marcar, coletar e entregar notas fictícias.
+- **Stack com contexto:** cada tecnologia mostra em que projeto foi usada.
 - **Conteúdo por vaga:** quem contrata escolhe Dados, Python ou Full stack e vê os números e o currículo certos.
-- **Papel ou app:** uma barra compara o romaneio de papel com a tela do Rotanota.
+- **Papel ou app:** uma barra compara o romaneio de papel com a tela do app, na página do Rotanota.
 - **Página do Rotanota** (`/rotanota/`), com resumo, detalhes técnicos e as decisões do projeto.
 - **Tela clara e escura**, com a escolha salva no navegador.
 
@@ -49,7 +50,7 @@ src/index.css                     cores dos temas e estilos comuns
 ### Trocar conteúdo
 
 - **Textos, números e currículos:** `src/dados.js`.
-- **Foto:** coloque o arquivo em `public/` e informe o caminho em `FOTO`, no mesmo arquivo.
+- **Foto:** troque `public/eduardo.webp` por outra com fundo transparente, na mesma proporção (1000 × 1325).
 - **Cores:** variáveis no começo de `src/index.css`.
 
 ## Contato

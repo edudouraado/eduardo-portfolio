@@ -23,7 +23,8 @@ function curva(a, b, t) {
 }
 
 /**
- * Fundo do topo: 40 lojas ligadas a um ponto central, com entregas em movimento.
+ * Fundo animado: 40 lojas ligadas a um ponto central, com entregas em movimento.
+ * As cores vêm de --destaque e --apoio da seção onde ele está.
  * O componente pai chama `ref.current.disparar(n)` para soltar uma leva de entregas.
  */
 export function MapaLojas({ ref, className }) {
@@ -73,7 +74,7 @@ export function MapaLojas({ ref, className }) {
       pincel.setTransform(densidade, 0, 0, densidade, 0, 0)
       pincel.clearRect(0, 0, largura, altura)
 
-      const estilo = getComputedStyle(document.documentElement)
+      const estilo = getComputedStyle(canvas)
       const corLojas = estilo.getPropertyValue('--destaque')
       const corEntregas = estilo.getPropertyValue('--apoio')
       const emColunas = largura > 860
@@ -120,7 +121,7 @@ export function MapaLojas({ ref, className }) {
       pincel.globalAlpha = 1
     }
 
-    // Só gasta processamento enquanto o topo está na tela
+    // Só gasta processamento enquanto o mapa está na tela
     const observador = new IntersectionObserver(([entrada]) => {
       cancelAnimationFrame(quadroId)
       if (entrada.isIntersecting) quadroId = requestAnimationFrame(desenhar)

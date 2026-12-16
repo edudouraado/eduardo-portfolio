@@ -7,9 +7,6 @@ export const CONTATO = {
   github: 'https://github.com/edudouraado',
 }
 
-// Coloque a foto em /public (ex.: '/foto.webp'). Enquanto for null, o espaço não aparece.
-export const FOTO = null
-
 // Arquivos em /public: se renomear um PDF, atualize aqui
 const curriculo = (arquivo) => encodeURI(`/Eduardo Dourado – ${arquivo}.pdf`)
 
@@ -49,36 +46,74 @@ export const VAGAS = [
   },
 ]
 
-export const TRAJETORIA = [
+export const CURRICULOS = VAGAS.map(({ nome, curriculo: { href } }) => ({ nome, href }))
+
+// `usos` aparece quando a pessoa toca na tecnologia. O ícone é escolhido em src/secoes/Sobre.jsx
+export const STACK = [
+  {
+    grupo: 'Dados e BI',
+    itens: [
+      { nome: 'SQL', usos: 'Consultas do Conversão e Giro, com CTEs que cruzam transferências e vendas.' },
+      { nome: 'PostgreSQL', usos: 'Banco da Auditoria de Estoque e do Conversão e Giro. Também é opção no Rotanota.' },
+      { nome: 'Power BI', usos: 'Painel do BI Brasileirão, com modelo estrela, DAX e Power Query.' },
+      { nome: 'Pandas', usos: 'Leitura e organização das notas na Automação Fiscal.' },
+    ],
+  },
+  {
+    grupo: 'Back-end e automação',
+    itens: [
+      { nome: 'Python', usos: 'Base do Rotanota, da Auditoria de Estoque e da Automação Fiscal.' },
+      { nome: 'FastAPI', usos: 'APIs do Rotanota, da Auditoria de Estoque e do Conversão e Giro.' },
+      { nome: 'Node.js', usos: 'Parte do back-end do Openest.' },
+      { nome: 'Docker', usos: 'Sobe o Rotanota inteiro com um comando.' },
+    ],
+  },
+  {
+    grupo: 'Front-end e ferramentas',
+    itens: [
+      { nome: 'React', usos: 'Interface do Openest e este portfólio.' },
+      { nome: 'JavaScript', usos: 'Tela do motorista no Rotanota, sem framework.' },
+      { nome: 'Tailwind CSS', usos: 'Estilos deste portfólio.' },
+      { nome: 'Git', usos: 'Versionamento de todos os projetos, com testes automáticos no Rotanota.' },
+    ],
+  },
+]
+
+export const FORMACAO = [
+  { curso: 'Análise e Desenvolvimento de Sistemas', lugar: 'Unifor', periodo: '2024 a 2026, conclusão prevista para dezembro' },
+  { curso: 'Bacharelado em Direito', lugar: 'UniCEUB', periodo: '2018 a 2023' },
+]
+
+export const EXPERIENCIA = [
   {
     periodo: 'Fev 2026 até hoje',
-    titulo: 'Analista Júnior de Gestão de Estoque e Mix Ideal',
+    cargo: 'Analista Júnior de Gestão de Estoque e Mix Ideal',
     lugar: 'SB Farma',
-    texto: 'Automações para auditoria, painéis de giro e scripts que leem notas fiscais em massa.',
+    texto: 'Crio automações para auditoria, painéis de giro e scripts que leem notas fiscais em massa.',
   },
   {
     periodo: 'Jun 2025 a fev 2026',
-    titulo: 'Assistente de Prevenção de Perdas',
+    cargo: 'Assistente de Prevenção de Perdas',
     lugar: 'SB Farma',
-    texto: 'Promovido três meses depois de entrar como estagiário, em março de 2025.',
+    texto: 'Promovido três meses depois de entrar na empresa.',
   },
   {
-    periodo: '2024 a 2026',
-    titulo: 'Análise e Desenvolvimento de Sistemas',
-    lugar: 'Unifor',
-    texto: 'Conclusão prevista para dezembro de 2026.',
+    periodo: 'Mar 2025 a jun 2025',
+    cargo: 'Estagiário',
+    lugar: 'SB Farma',
+    texto: 'Meu primeiro contato com estoque, notas fiscais e os processos que depois automatizei.',
   },
   {
     periodo: 'Jan 2022 a ago 2023',
-    titulo: 'Assistente Jurídico',
+    cargo: 'Assistente Jurídico',
     lugar: 'Fernandes e Parente Advogados Associados',
-    texto: 'Peças e processos previdenciários e tributários.',
+    texto: 'Peças e acompanhamento de processos previdenciários e tributários.',
   },
   {
-    periodo: '2018 a 2023',
-    titulo: 'Bacharelado em Direito',
-    lugar: 'UniCEUB',
-    texto: 'Com estágio na CAESB, de janeiro de 2020 a agosto de 2021.',
+    periodo: 'Jan 2020 a ago 2021',
+    cargo: 'Estagiário de Direito',
+    lugar: 'CAESB',
+    texto: 'Revisão de minutas, gestão de documentos e lançamento de dados em sistema.',
   },
 ]
 

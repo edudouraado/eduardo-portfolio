@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Animado } from './componentes/Animado'
 import { Pagina } from './componentes/Pagina'
+import { PapelOuApp } from './componentes/PapelOuApp'
 import { CONTATO, ROTANOTA } from './dados'
 
 const LINKS = [{ texto: 'Voltar aos projetos', href: '/#projetos' }]
@@ -59,21 +60,26 @@ function Abertura() {
 
 function AntesDepois() {
   return (
-    <section className="conteudo flex flex-col gap-9 pb-16 pt-24">
-      <Animado como="h2" tipo="abre" className="titulo-secao">O papel sumia com a informação</Animado>
-      <table className="w-full text-left text-xl leading-snug">
-        <thead className="sr-only">
-          <tr><th scope="col">No papel</th><th scope="col">No Rotanota</th></tr>
-        </thead>
-        <tbody>
-          {ROTANOTA.antesDepois.map(([antes, depois], i) => (
-            <Animado como="tr" key={antes} atraso={i * 70} className="block border-t-2 border-linha py-5 md:table-row md:py-0">
-              <td className="block text-suave md:table-cell md:w-1/2 md:py-5 md:pr-10">{antes}</td>
-              <td className="block pt-1 font-bold md:table-cell md:py-5">{depois}</td>
-            </Animado>
-          ))}
-        </tbody>
-      </table>
+    <section className="conteudo grid items-center gap-x-[5.5rem] gap-y-12 pb-16 pt-24 lg:grid-cols-[minmax(0,1fr)_21.25rem]">
+      <div className="flex flex-col gap-9">
+        <Animado como="h2" tipo="abre" className="titulo-secao">O papel sumia com a informação</Animado>
+        <table className="w-full text-left text-xl leading-snug">
+          <thead className="sr-only">
+            <tr><th scope="col">No papel</th><th scope="col">No Rotanota</th></tr>
+          </thead>
+          <tbody>
+            {ROTANOTA.antesDepois.map(([antes, depois], i) => (
+              <Animado como="tr" key={antes} atraso={i * 70} className="block border-t-2 border-linha py-5 md:table-row md:py-0">
+                <td className="block text-suave md:table-cell md:w-1/2 md:py-5 md:pr-8">{antes}</td>
+                <td className="block pt-1 font-bold md:table-cell md:py-5">{depois}</td>
+              </Animado>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <Animado tipo="direita" className="mx-auto w-full max-w-[21.25rem]">
+        <PapelOuApp />
+      </Animado>
     </section>
   )
 }
