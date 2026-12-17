@@ -17,7 +17,7 @@ export const VAGAS = [
     frase: 'Transformo nota fiscal, estoque e venda em indicador que a gestão consegue usar.',
     curriculo: { texto: 'Baixar currículo de Dados e BI', href: curriculo('Analista de Dados e BI Júnior') },
     provas: [
-      { numero: '67,6%', texto: 'das unidades transferidas venderam na loja de destino', projeto: 'Conversão e Giro', href: '#dados' },
+      { numero: '67,6%', texto: 'das unidades transferidas venderam na loja de destino', projeto: 'Conversão e Giro', href: '#conversao' },
       { numero: '8.785', texto: 'partidas modeladas em um painel interativo de Power BI', projeto: 'BI Brasileirão', href: '#brasileirao' },
       { numero: '30 mil+', texto: 'notas fiscais lidas em um único ciclo', projeto: 'Automação Fiscal', href: '#automacao' },
     ],
@@ -62,7 +62,7 @@ export const STACK = [
   {
     grupo: 'Back-end e automação',
     itens: [
-      { nome: 'Python', usos: 'Base do Rotanota, da Auditoria de Estoque e da Automação Fiscal.' },
+      { nome: 'Python', usos: 'Base do Rotanota, da Bússola Estoque, da Auditoria de Estoque e da Automação Fiscal.' },
       { nome: 'FastAPI', usos: 'APIs do Rotanota, da Auditoria de Estoque e do Conversão e Giro.' },
       { nome: 'Node.js', usos: 'Parte do back-end do Openest.' },
       { nome: 'Docker', usos: 'Sobe o Rotanota inteiro com um comando.' },
@@ -72,7 +72,7 @@ export const STACK = [
     grupo: 'Front-end e ferramentas',
     itens: [
       { nome: 'React', usos: 'Interface do Openest e este portfólio.' },
-      { nome: 'JavaScript', usos: 'Tela do motorista no Rotanota, sem framework.' },
+      { nome: 'JavaScript', usos: 'Painel da Bússola Estoque e tela do motorista no Rotanota, sem framework.' },
       { nome: 'Tailwind CSS', usos: 'Estilos deste portfólio.' },
       { nome: 'Git', usos: 'Versionamento de todos os projetos, com testes automáticos no Rotanota.' },
     ],
