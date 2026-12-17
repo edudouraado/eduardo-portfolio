@@ -87,18 +87,20 @@ function Dados() {
         </Animado>
       </article>
 
-      <article id="conversao" className="grid scroll-mt-24 items-center gap-x-[4.5rem] gap-y-8 border-y-2 border-linha py-12 md:grid-cols-[minmax(0,1fr)_15rem]">
+      <article id="conversao" className="grid scroll-mt-24 items-center gap-x-[4.5rem] gap-y-10 border-y-2 border-linha py-14 lg:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="flex flex-col gap-[1.125rem]">
-          <h3 className="titulo text-[2.125rem] leading-tight">Conversão e Giro</h3>
+          <h3 className="titulo text-[2.375rem] leading-tight">Conversão e Giro</h3>
           <p className="text-[1.375rem] leading-snug">O produto transferido para outra loja vende mesmo?</p>
+          <Porcentagem valor={67.6} className="titulo text-[clamp(5.25rem,11vw,9.25rem)] font-extrabold leading-[0.88] text-destaque" />
           <p className="corpo">
-            <Porcentagem valor={67.6} className="font-bold text-destaque" /> das unidades transferidas foram vendidas na loja de
-            destino. São 9.555 itens de nota de 40 lojas, entre 1º de setembro e 10 de dezembro de 2026.
+            das unidades transferidas foram vendidas na loja de destino. São 9.555 itens de nota de 40 lojas, entre 1º de
+            setembro e 10 de dezembro de 2026.
           </p>
           <Tecnologias>SQL avançado, PostgreSQL, FastAPI</Tecnologias>
         </div>
-        <div className="w-full max-w-[15rem]">
+        <div className="mx-auto flex w-full max-w-[24rem] flex-col gap-4">
           <CemQuadrados preenchidos={67.6} />
+          <p className="text-suave">De cada 100 unidades que mudaram de loja, quase 68 venderam.</p>
         </div>
       </article>
 

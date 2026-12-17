@@ -17,7 +17,7 @@ export const VAGAS = [
     frase: 'Transformo nota fiscal, estoque e venda em indicador que a gestão consegue usar.',
     curriculo: { texto: 'Baixar currículo de Dados e BI', href: curriculo('Analista de Dados e BI Júnior') },
     provas: [
-      { numero: '2.600', texto: 'produtos fictícios em 40 lojas, com sugestão do que transferir', projeto: 'Bússola Estoque', href: '#bussola' },
+      { numero: '67,6%', texto: 'das unidades transferidas venderam na loja de destino', projeto: 'Conversão e Giro', href: '#conversao' },
       { numero: '8.785', texto: 'partidas modeladas em um painel interativo de Power BI', projeto: 'BI Brasileirão', href: '#brasileirao' },
       { numero: '30 mil+', texto: 'notas fiscais lidas em um único ciclo', projeto: 'Automação Fiscal', href: '#automacao' },
     ],
