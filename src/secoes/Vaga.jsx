@@ -34,8 +34,9 @@ export function Vaga() {
             <Prova key={`${id}-${prova.projeto}`} prova={prova} ordem={i} />
           ))}
         </ul>
-        <div>
+        <div className="flex flex-wrap gap-3.5">
           <a href={vaga.curriculo.href} download className="botao botao-cheio">{vaga.curriculo.texto}</a>
+          {vaga.demo && <a href={vaga.demo.href} className="botao botao-linha">{vaga.demo.texto}</a>}
         </div>
       </div>
     </section>

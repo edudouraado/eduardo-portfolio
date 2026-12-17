@@ -16,10 +16,11 @@ export const VAGAS = [
     nome: 'Dados e BI',
     frase: 'Transformo nota fiscal, estoque e venda em indicador que a gestão consegue usar.',
     curriculo: { texto: 'Baixar currículo de Dados e BI', href: curriculo('Analista de Dados e BI Júnior') },
+    demo: { texto: 'Abrir painel ao vivo', href: 'https://bussola-estoque-demo.vercel.app' },
     provas: [
       { numero: '67,6%', texto: 'das unidades transferidas venderam na loja de destino', projeto: 'Conversão e Giro', href: '#conversao' },
-      { numero: '8.785', texto: 'partidas modeladas em um painel interativo de Power BI', projeto: 'BI Brasileirão', href: '#brasileirao' },
-      { numero: '30 mil+', texto: 'notas fiscais lidas em um único ciclo', projeto: 'Automação Fiscal', href: '#automacao' },
+      { numero: 'R$ 250 mil+', texto: 'em mercadorias identificadas ao cruzar nota fiscal e contagem física', projeto: 'Auditoria de Estoque', href: '#automacao' },
+      { numero: '82,5%', texto: 'de aproveitamento do Fortaleza em casa e 36,8% fora, em 2024, no painel em Power BI', projeto: 'BI Brasileirão', href: '#brasileirao' },
     ],
   },
   {
@@ -39,9 +40,9 @@ export const VAGAS = [
     frase: 'Levo a ideia do banco de dados até a tela do celular.',
     curriculo: { texto: 'Baixar currículo Full stack', href: curriculo('Desenvolvedor Júnior (Full Stack)') },
     provas: [
-      { numero: '1 app', texto: 'completo, da API em FastAPI à tela do motorista', projeto: 'Rotanota', href: '#projetos' },
+      { numero: '4 telas', texto: 'para o motorista usar no celular, ligadas a uma API em FastAPI', projeto: 'Rotanota', href: '#projetos' },
       { numero: 'Ao vivo', texto: 'chat em tempo real, em um time de 4 pessoas', projeto: 'Openest', href: '#outros' },
-      { numero: '13 testes', texto: 'automatizados, que rodam a cada envio de código', projeto: 'Rotanota', href: '#projetos' },
+      { numero: '40 lojas', texto: 'fictícias em um painel publicado, com filtros, gráficos e busca', projeto: 'Bússola Estoque', href: '#bussola' },
     ],
   },
 ]
