@@ -54,20 +54,51 @@ function Dados() {
     <section id="dados" className="conteudo flex flex-col gap-20 pb-16 pt-24 lg:pt-28">
       <Animado como="h2" tipo="abre" className="titulo-secao">Dados que respondem uma pergunta</Animado>
 
-      <article className="grid items-center gap-x-[4.5rem] gap-y-10 lg:grid-cols-[minmax(0,1fr)_28.75rem]">
+      <Ciclo />
+
+      <article id="bussola" className="grid scroll-mt-24 items-center gap-x-[4.5rem] gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
         <div className="flex flex-col gap-[1.125rem]">
-          <h3 className="titulo text-[2.375rem] leading-tight">Conversão e Giro</h3>
-          <p className="text-[1.375rem] leading-snug">O produto transferido para outra loja vende mesmo?</p>
-          <Porcentagem valor={67.6} className="titulo text-[clamp(5.25rem,11vw,9.25rem)] font-extrabold leading-[0.88] text-destaque" />
+          <h3 className="titulo text-[clamp(2.75rem,5vw,4rem)] font-extrabold leading-none">Bússola Estoque</h3>
+          <p className="text-[1.375rem] leading-snug">O que sobra nesta loja e falta em outra?</p>
           <p className="corpo">
-            das unidades transferidas foram vendidas na loja de destino. São 9.555 itens de nota de 40 lojas, entre 1º de
-            setembro e 10 de dezembro de 2026.
+            O painel encontra produto parado, em excesso ou perto de vencer e sugere para qual loja mandar. A loja de origem nunca
+            fica zerada, e a de destino não recebe mais do que vende em 90 dias.
+          </p>
+          <p className="corpo !text-[1.0625rem]">
+            Versão pública de uma ferramenta que uso no trabalho, com uma rede fictícia de 40 lojas e 2.600 produtos.
+          </p>
+          <Tecnologias>Python, NumPy, JavaScript, Chart.js</Tecnologias>
+          <div className="flex flex-wrap gap-3.5">
+            <a href="https://bussola-estoque-demo.vercel.app" className="botao botao-cheio">Abrir o painel</a>
+            <a href="https://github.com/edudouraado/bussola-estoque-demo" className="botao botao-linha">Código</a>
+          </div>
+        </div>
+        <Animado tipo="direita" className="order-first lg:order-none">
+          <a href="https://bussola-estoque-demo.vercel.app" aria-label="Abrir o painel da Bússola Estoque" className="block overflow-hidden rounded-xl border-2 border-linha transition-colors hover:border-destaque">
+            <img
+              src="/projects/bussola-estoque.webp"
+              alt="Painel da Bússola Estoque com indicadores, evolução do estoque parado e ranking de lojas, com dados fictícios"
+              width="1440"
+              height="940"
+              loading="lazy"
+              className="h-auto w-full"
+            />
+          </a>
+        </Animado>
+      </article>
+
+      <article id="conversao" className="grid scroll-mt-24 items-center gap-x-[4.5rem] gap-y-8 border-y-2 border-linha py-12 md:grid-cols-[minmax(0,1fr)_15rem]">
+        <div className="flex flex-col gap-[1.125rem]">
+          <h3 className="titulo text-[2.125rem] leading-tight">Conversão e Giro</h3>
+          <p className="text-[1.375rem] leading-snug">O produto transferido para outra loja vende mesmo?</p>
+          <p className="corpo">
+            <Porcentagem valor={67.6} className="font-bold text-destaque" /> das unidades transferidas foram vendidas na loja de
+            destino. São 9.555 itens de nota de 40 lojas, entre 1º de setembro e 10 de dezembro de 2026.
           </p>
           <Tecnologias>SQL avançado, PostgreSQL, FastAPI</Tecnologias>
         </div>
-        <div className="mx-auto flex w-full max-w-[28.75rem] flex-col gap-4">
+        <div className="w-full max-w-[15rem]">
           <CemQuadrados preenchidos={67.6} />
-          <p className="text-suave">De cada 100 unidades que mudaram de loja, quase 68 venderam.</p>
         </div>
       </article>
 
@@ -97,6 +128,34 @@ function Dados() {
         </div>
       </article>
     </section>
+  )
+}
+
+const CICLO = [
+  { nome: 'Bússola Estoque', papel: 'decide o que mandar e para onde', href: '#bussola' },
+  { nome: 'Rotanota', papel: 'acompanha a coleta e a entrega', href: '#projetos' },
+  { nome: 'Conversão e Giro', papel: 'mede se o produto vendeu', href: '#conversao' },
+]
+
+/** Mostra como três projetos cobrem a mesma transferência, do começo ao fim. */
+function Ciclo() {
+  return (
+    <div className="-mt-10 flex flex-col gap-6">
+      <p className="corpo text-xl">Três projetos, uma transferência entre lojas do começo ao fim:</p>
+      <ol className="grid gap-4 md:grid-cols-3">
+        {CICLO.map(({ nome, papel, href }, i) => (
+          <Animado como="li" tipo="esquerda" atraso={i * 180} key={nome}>
+            <a href={href} className="flex h-full items-start gap-4 rounded-xl bg-painel p-5 transition-colors hover:bg-linha">
+              <span aria-hidden="true" className="titulo grid size-11 flex-none place-items-center rounded-full bg-destaque text-xl text-sobre-destaque">{i + 1}</span>
+              <span className="text-lg leading-snug">
+                <strong className="block">{nome}</strong>
+                <span className="text-suave">{papel}</span>
+              </span>
+            </a>
+          </Animado>
+        ))}
+      </ol>
+    </div>
   )
 }
 

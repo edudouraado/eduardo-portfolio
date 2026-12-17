@@ -9,6 +9,7 @@ Site com meus projetos em Python, dados e automação.
 ## O que tem aqui
 
 - **Rotanota jogável:** uma versão em miniatura do app, para marcar, coletar e entregar notas fictícias.
+- **Bússola Estoque:** painel com dados fictícios que sugere transferências entre lojas, com link para a demonstração.
 - **Stack com contexto:** cada tecnologia mostra em que projeto foi usada.
 - **Conteúdo por vaga:** quem contrata escolhe Dados, Python ou Full stack e vê os números e o currículo certos.
 - **Papel ou app:** uma barra compara o romaneio de papel com a tela do app, na página do Rotanota.
