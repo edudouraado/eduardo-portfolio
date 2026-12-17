@@ -4,7 +4,7 @@
 
 Site com meus projetos em Python, dados e automação.
 
-**No ar:** [eduardodourado.com.br](https://eduardodourado.com.br)
+**No ar:** [eduardodourado.com.br](https://www.eduardodourado.com.br)
 
 ## O que tem aqui
 
