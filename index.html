@@ -29,12 +29,58 @@
         if (p.tema === 'claro') document.documentElement.classList.add('claro')
       } catch (e) {}
     </script>
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Eduardo Dourado",
+      "url": "https://www.eduardodourado.com.br/",
+      "jobTitle": "Analista Júnior de Gestão de Estoque e Desenvolvedor",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "SB Farma"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Fortaleza",
+        "addressRegion": "CE",
+        "addressCountry": "BR"
+      },
+      "email": "mailto:edusalesoliveira@hotmail.com",
+      "sameAs": [
+        "https://linkedin.com/in/eduardodouradosdo",
+        "https://github.com/edudouraado"
+      ],
+      "knowsAbout": [
+        "Python",
+        "SQL",
+        "PostgreSQL",
+        "FastAPI",
+        "Power BI",
+        "Pandas",
+        "React"
+      ]
+    }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>
-      <p>Este site precisa de JavaScript. Fale comigo: edusalesoliveira@hotmail.com, linkedin.com/in/eduardodouradosdo ou github.com/edudouraado.</p>
-    </noscript>
+    <!-- Resumo para buscadores e para quem abre sem JavaScript. O React substitui este conteúdo ao carregar. -->
+    <div id="root">
+      <main style="max-width:60rem;margin:0 auto;padding:4rem 1.5rem;font-family:system-ui,sans-serif;line-height:1.6">
+        <h1 style="font-size:2rem;font-weight:800;margin-bottom:1rem">Eduardo Dourado: Dados e Back-end Python</h1>
+        <p>Analista Júnior de Gestão de Estoque e Desenvolvedor em Fortaleza. Trabalho na SB Farma, uma rede com mais de 40 farmácias, e escrevo o Python e o SQL que tiram o trabalho repetitivo do caminho. Busco vaga em Dados/BI ou Back-end Python, de preferência remota.</p>
+        <h2 style="font-size:1.375rem;font-weight:700;margin:2rem 0 .5rem">Projetos</h2>
+        <ul>
+          <li><a style="text-decoration:underline" href="/rotanota/">Rotanota</a>: coleta e entrega de notas fiscais entre lojas pelo celular do motorista, sem papel. Python, FastAPI, PWA e Docker.</li>
+          <li><a style="text-decoration:underline" href="https://bussola-estoque-demo.vercel.app">Bússola Estoque</a>: painel com dados fictícios que sugere transferências entre lojas. Python, NumPy e Chart.js.</li>
+          <li>Conversão e Giro: 67,6% das unidades transferidas foram vendidas na loja de destino. SQL, PostgreSQL e FastAPI.</li>
+          <li><a style="text-decoration:underline" href="https://github.com/edudouraado/BI_Brasileirao">BI Brasileirão</a>: painel em Power BI com 8.785 partidas da Série A.</li>
+          <li>Auditoria de Estoque e Automação Fiscal: APIs e scripts em Python que cruzam notas fiscais com a contagem física e já leram mais de 30 mil notas em um único ciclo.</li>
+        </ul>
+        <h2 style="font-size:1.375rem;font-weight:700;margin:2rem 0 .5rem">Contato</h2>
+        <p><a style="text-decoration:underline" href="mailto:edusalesoliveira@hotmail.com">edusalesoliveira@hotmail.com</a> · <a style="text-decoration:underline" href="https://linkedin.com/in/eduardodouradosdo">LinkedIn</a> · <a style="text-decoration:underline" href="https://github.com/edudouraado">GitHub</a></p>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
