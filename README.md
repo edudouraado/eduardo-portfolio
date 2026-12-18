@@ -4,7 +4,7 @@
 
 Site com meus projetos em Python, dados e automação.
 
-**No ar:** [eduardo-portfolio-alpha.vercel.app](https://eduardo-portfolio-alpha.vercel.app)
+**No ar:** [eduardodourado.com.br](https://www.eduardodourado.com.br)
 
 ## O que tem aqui
 
